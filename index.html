@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="cyber">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahesh Shinde | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+/* ── TOKENS ──────────────────────────────────────────── */
+[data-mode="cyber"]{
+  --bg:#060B17;--bg2:#0D1525;--bg3:#111B2E;
+  --border:#1A2744;--border-h:#00BFFF;
+  --text:#C9D5E8;--text2:#5A7A9E;
+  --accent:#00BFFF;--accent2:#00FF88;
+  --heading:#EAF2FF;--nav-bg:rgba(6,11,23,0.92);
+  --tag-bg:rgba(0,191,255,0.08);--tag-text:#00BFFF;
+  --btn-bg:#00BFFF;--btn-text:#060B17;
+  --dot:#00BFFF;--card-glow:rgba(0,191,255,0.12);
+  --section-line:#00BFFF;
+  --font-head:'Space Mono',monospace;
+  --font-body:'Sora',sans-serif;
+}
+[data-mode="management"]{
+  --bg:#F5F3EE;--bg2:#FFFFFF;--bg3:#EDEBE5;
+  --border:#DDD9CF;--border-h:#1E3A2F;
+  --text:#3D3D35;--text2:#7A7A6E;
+  --accent:#1E3A2F;--accent2:#2E7D52;
+  --heading:#111107;--nav-bg:rgba(245,243,238,0.94);
+  --tag-bg:rgba(30,58,47,0.07);--tag-text:#1E3A2F;
+  --btn-bg:#1E3A2F;--btn-text:#FFFFFF;
+  --dot:#1E3A2F;--card-glow:rgba(30,58,47,0.06);
+  --section-line:#1E3A2F;
+  --font-head:'Playfair Display',serif;
+  --font-body:'DM Sans',sans-serif;
+}
+
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);transition:background .4s,color .4s;min-height:100vh;overflow-x:hidden}
+
+/* ── CYBER BG GRID ───────────────────────────────────── */
+[data-mode="cyber"] body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:radial-gradient(circle,rgba(0,191,255,0.04) 1px,transparent 1px);
+  background-size:32px 32px;
+}
+[data-mode="cyber"] body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,191,255,0.06) 0%,transparent 70%);
+}
+
+/* ── NAV ─────────────────────────────────────────────── */
+nav{position:sticky;top:0;z-index:200;background:var(--nav-bg);border-bottom:1px solid var(--border);backdrop-filter:blur(14px);transition:background .4s,border-color .4s}
+.nav-inner{max-width:1120px;margin:0 auto;padding:0 2rem;height:58px;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.nav-logo{font-family:var(--font-head);font-size:14px;font-weight:700;color:var(--accent);text-decoration:none;letter-spacing:.03em;transition:color .3s}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;color:var(--text2);text-decoration:none;transition:color .2s;letter-spacing:.02em}
+.nav-links a:hover{color:var(--accent)}
+.switcher{display:flex;background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px;flex-shrink:0}
+.sw-btn{padding:5px 16px;font-size:12px;font-weight:600;border:none;border-radius:7px;cursor:pointer;background:transparent;color:var(--text2);transition:all .25s;letter-spacing:.02em;white-space:nowrap;font-family:var(--font-body)}
+.sw-btn.active{background:var(--btn-bg);color:var(--btn-text)}
+
+/* ── MAIN ────────────────────────────────────────────── */
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 2rem}
+section{padding:5rem 0}
+
+/* ── SECTION HEADING ─────────────────────────────────── */
+.s-label{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.14em;margin-bottom:.5rem}
+[data-mode="cyber"] .s-label{font-family:'Space Mono',monospace}
+.s-title{font-family:var(--font-head);font-size:clamp(26px,3vw,36px);font-weight:700;color:var(--heading);margin-bottom:2.5rem;position:relative;padding-bottom:1rem}
+.s-title::after{content:'';position:absolute;left:0;bottom:0;width:40px;height:3px;background:var(--section-line);border-radius:2px}
+
+/* ── HERO ────────────────────────────────────────────── */
+#hero{min-height:92vh;display:flex;align-items:center;padding-top:3rem;padding-bottom:3rem}
+.hero-inner{max-width:720px;position:relative;z-index:1}
+.hero-pre{font-size:13px;font-weight:600;color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:1.2rem;display:flex;align-items:center;gap:8px}
+[data-mode="cyber"] .hero-pre::before{content:'> ';font-family:'Space Mono',monospace;opacity:.6}
+.hero-name{font-family:var(--font-head);font-size:clamp(44px,7vw,82px);font-weight:700;color:var(--heading);line-height:1.05;letter-spacing:-.02em;margin-bottom:1.2rem}
+[data-mode="cyber"] .hero-name{letter-spacing:-.01em;text-shadow:0 0 60px rgba(0,191,255,0.15)}
+.hero-role{font-size:clamp(18px,2.5vw,26px);font-weight:400;color:var(--text2);margin-bottom:0.25rem;min-height:40px}
+[data-mode="cyber"] .hero-role{font-family:'Space Mono',monospace;font-size:clamp(14px,2vw,20px)}
+.typed{color:var(--accent);font-weight:600}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--accent);vertical-align:middle;margin-left:3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-bio{font-size:15px;color:var(--text2);line-height:1.85;margin:1.8rem 0 2.5rem;max-width:560px;font-weight:400}
+.hero-bio strong{color:var(--text);font-weight:600}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:11px 24px;font-size:13px;font-weight:600;border-radius:8px;text-decoration:none;border:1px solid transparent;transition:all .22s;display:inline-flex;align-items:center;gap:7px;cursor:pointer;letter-spacing:.03em;font-family:var(--font-body)}
+.btn-p{background:var(--btn-bg);color:var(--btn-text)}
+.btn-p:hover{opacity:.88;transform:translateY(-1px)}
+.btn-s{background:transparent;color:var(--text);border-color:var(--border)}
+.btn-s:hover{border-color:var(--accent);color:var(--accent)}
+[data-mode="cyber"] .btn-p{box-shadow:0 0 24px rgba(0,191,255,0.25)}
+[data-mode="cyber"] .btn-p:hover{box-shadow:0 0 36px rgba(0,191,255,0.4)}
+
+/* ── STATS ───────────────────────────────────────────── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:3rem}
+.stat{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1rem;text-align:center;transition:border-color .2s,box-shadow .2s}
+.stat:hover{border-color:var(--accent);box-shadow:0 0 20px var(--card-glow)}
+.stat-n{font-family:var(--font-head);font-size:30px;font-weight:700;color:var(--accent);line-height:1}
+.stat-l{font-size:11px;color:var(--text2);margin-top:6px;font-weight:500}
+
+/* ── ABOUT ───────────────────────────────────────────── */
+.about-grid{display:grid;grid-template-columns:1fr 300px;gap:3rem;align-items:start}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+.about-bio{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:1.5rem;font-weight:400}
+.about-bio strong{color:var(--accent);font-weight:600}
+.about-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.4rem;overflow:hidden}
+.about-card-title{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:1rem}
+[data-mode="cyber"] .about-card-title{font-family:'Space Mono',monospace}
+.hi{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--text2)}
+.hi:last-child{border-bottom:none;padding-bottom:0}
+.hi::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+/* ── SKILLS ──────────────────────────────────────────── */
+.skill-groups{display:flex;flex-direction:column;gap:1.4rem}
+.sg-label{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:5px 13px;font-size:12px;font-weight:500;background:var(--tag-bg);color:var(--tag-text);border-radius:20px;border:1px solid transparent;transition:all .2s;cursor:default}
+.chip:hover{border-color:var(--accent)}
+[data-mode="cyber"] .chip{font-family:'Space Mono',monospace;font-size:11px}
+
+/* ── CARDS ───────────────────────────────────────────── */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:border-color .25s,transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 32px var(--card-glow)}
+.card.featured{border-color:var(--accent)}
+[data-mode="cyber"] .card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.card-badge{display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:.8rem;text-transform:uppercase;letter-spacing:.07em}
+[data-mode="cyber"] .card-badge{background:rgba(0,191,255,.1);color:var(--accent)}
+[data-mode="management"] .card-badge{background:rgba(30,58,47,.08);color:var(--accent)}
+.card-title{font-family:var(--font-head);font-size:16px;font-weight:700;color:var(--heading);margin-bottom:.5rem;line-height:1.3}
+.card-sub{font-size:12px;color:var(--accent);margin-bottom:.7rem;font-weight:500}
+[data-mode="cyber"] .card-sub{font-family:'Space Mono',monospace}
+.card-desc{font-size:13px;color:var(--text2);line-height:1.75;margin-bottom:1rem;font-weight:400}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:3px 9px;font-size:11px;background:var(--tag-bg);color:var(--tag-text);border-radius:5px;font-weight:500}
+[data-mode="cyber"] .tag{font-family:'Space Mono',monospace;font-size:10px}
+.card-note{margin-top:1rem;padding-top:.8rem;border-top:1px solid var(--border);font-size:12px;color:var(--text2);display:flex;align-items:center;gap:6px}
+
+/* ── TIMELINE ────────────────────────────────────────── */
+.timeline{position:relative;padding-left:28px}
+.timeline::before{content:'';position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:var(--border)}
+.tl{position:relative;padding-bottom:2.5rem}
+.tl:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-25px;top:4px;width:16px;height:16px;border-radius:50%;background:var(--dot);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--dot)}
+[data-mode="cyber"] .tl-dot{box-shadow:0 0 12px rgba(0,191,255,0.6)}
+.tl-title{font-family:var(--font-head);font-size:15px;font-weight:700;color:var(--heading);margin-bottom:3px}
+.tl-meta{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px;letter-spacing:.02em}
+[data-mode="cyber"] .tl-meta{font-family:'Space Mono',monospace;font-size:11px}
+.tl-desc{font-size:13px;color:var(--text2);line-height:1.75;font-weight:400}
+
+/* ── CTF ─────────────────────────────────────────────── */
+.ctf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.ctf-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.8rem 1.5rem;text-align:center;transition:all .25s}
+.ctf-card:hover{border-color:var(--accent);box-shadow:0 0 28px var(--card-glow);transform:translateY(-2px)}
+.ctf-platform{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;color:var(--heading);margin-bottom:8px}
+.ctf-rank{font-family:'Space Mono',monospace;font-size:26px;font-weight:700;color:var(--accent);margin:10px 0;text-shadow:0 0 20px rgba(0,191,255,0.3)}
+.ctf-detail{font-size:12px;color:var(--text2);margin-bottom:1rem}
+.ctf-link{font-size:12px;color:var(--accent);text-decoration:none;border:1px solid var(--border);padding:5px 14px;border-radius:6px;transition:border-color .2s}
+.ctf-link:hover{border-color:var(--accent)}
+
+/* ── CERTS ───────────────────────────────────────────── */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cert{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.1rem;display:flex;align-items:flex-start;gap:12px;transition:border-color .2s}
+.cert:hover{border-color:var(--accent)}
+.cert-ico{font-size:22px;flex-shrink:0;line-height:1}
+.cert-name{font-size:13px;font-weight:600;color:var(--heading);line-height:1.35;margin-bottom:3px}
+.cert-iss{font-size:11px;color:var(--text2);margin-bottom:5px}
+.pill{font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;text-transform:uppercase;letter-spacing:.04em}
+.pill-done{background:rgba(0,255,136,.1);color:#00CC66}
+[data-mode="management"] .pill-done{background:rgba(46,125,82,.1);color:#2E7D52}
+.pill-wip{background:rgba(255,160,0,.1);color:#FFA000}
+
+/* ── RESUME BLOCK ────────────────────────────────────── */
+.resume-block{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:3rem 2rem;text-align:center}
+[data-mode="cyber"] .resume-block{border-color:var(--accent);box-shadow:0 0 40px rgba(0,191,255,.07)}
+.resume-title{font-family:var(--font-head);font-size:24px;font-weight:700;color:var(--heading);margin-bottom:.5rem}
+.resume-sub{font-size:14px;color:var(--text2);margin-bottom:2rem}
+.resume-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ── AWARDS (mgmt) ───────────────────────────────────── */
+.award-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:all .25s}
+.award-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.award-ico{font-size:28px;margin-bottom:.7rem}
+.award-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--heading);margin-bottom:.5rem}
+.award-desc{font-size:13px;color:var(--text2);line-height:1.7}
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2.5rem 2rem;text-align:center;transition:border-color .4s}
+.socials{display:flex;justify-content:center;gap:20px;margin-bottom:1.2rem;flex-wrap:wrap}
+.socials a{font-size:13px;font-weight:600;color:var(--text2);text-decoration:none;letter-spacing:.04em;transition:color .2s;text-transform:uppercase}
+.socials a:hover{color:var(--accent)}
+.footer-copy{font-size:12px;color:var(--text2)}
+[data-mode="cyber"] .footer-copy{font-family:'Space Mono',monospace;font-size:11px}
+
+/* ── DIVIDER ─────────────────────────────────────────── */
+.div{height:1px;background:var(--border)}
+
+/* ── SHOW/HIDE ───────────────────────────────────────── */
+.c-only,.m-only{display:none!important}
+[data-mode="cyber"] .c-only{display:block!important}
+[data-mode="cyber"] .c-only.flex{display:flex!important}
+[data-mode="cyber"] .c-only.grid{display:grid!important}
+[data-mode="management"] .m-only{display:block!important}
+[data-mode="management"] .m-only.flex{display:flex!important}
+[data-mode="management"] .m-only.grid{display:grid!important}
+
+/* ── FADE IN ─────────────────────────────────────────── */
+.fi{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease}
+.fi.in{opacity:1;transform:none}
+
+/* ── MOBILE ──────────────────────────────────────────── */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-inner{padding:0 1rem}
+  main{padding:0 1rem}
+  section{padding:3rem 0}
+  .hero-name{font-size:40px}
+  .s-title{font-size:24px}
+  .about-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="nav-inner">
+  <a href="#hero" class="nav-logo c-only flex">ms@portfolio:~$</a>
+  <a href="#hero" class="nav-logo m-only">Mahesh Shinde</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="switcher">
+    <button class="sw-btn active" onclick="setMode('cyber')" id="bc">🔒 Cybersecurity</button>
+    <button class="sw-btn" onclick="setMode('management')" id="bm">📊 Management</button>
+  </div>
+</div>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+<div class="hero-inner">
+  <p class="hero-pre c-only flex">Initialising profile</p>
+  <p class="hero-pre m-only">Professional Profile</p>
+  <h1 class="hero-name">Mahesh<br>Shinde</h1>
+  <p class="hero-role"><span class="typed" id="typed"></span><span class="cursor"></span></p>
+  <p class="hero-bio c-only">
+    Final-year Industrial IoT Engineering student specialising in <strong>cybersecurity, cloud security & IIoT architecture</strong>. Built <strong>Project Blackwall</strong> — a production-grade IDS/IPS/SIEM platform selected among 400 projects from 2,000+ entries to present at DIPEX 2026. Interned at Nagpur Cyber Crime Police and AWS Cloud. Active on TryHackMe (Apprentice) and HackTheBox.
+  </p>
+  <p class="hero-bio m-only">
+    Final-year Engineering student with <strong>3+ years of progressive leadership</strong> across operations, public relations & strategic communications. Managed DIPEX with <strong>2,000+ entries and 400 selected projects</strong>. Led national campaigns reaching <strong>250+ finalists</strong>. Awarded <strong>Best Opposition Leader</strong> at college parliament.
+  </p>
+  <div class="hero-btns">
+    <a href="#projects" class="btn btn-p">View Projects</a>
+    <a href="#resume" class="btn btn-s">Download Resume</a>
+    <a href="#contact" class="btn btn-s">Contact Me</a>
+  </div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- ABOUT -->
+<section id="about" class="fi">
+<p class="s-label">About</p>
+<h2 class="s-title">A bit about me</h2>
+<div class="stats">
+  <div class="stat"><div class="stat-n">3+</div><div class="stat-l">Internships</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">Major projects</div></div>
+  <div class="stat"><div class="stat-n">2000+</div><div class="stat-l">DIPEX entries managed</div></div>
+  <div class="stat"><div class="stat-n">250+</div><div class="stat-l">National finalists led</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">Leadership roles</div></div>
+</div>
+<div class="about-grid">
+  <div>
+    <p class="about-bio c-only">I'm a final-year B.E. Industrial IoT student at Priyadarshini College of Engineering, Nagpur. My focus is building security systems that bridge physical and digital threats. <strong>Project Blackwall</strong> — my flagship IDS/IPS/SIEM platform for Industrial IoT — was selected among 400 projects from 2,000+ entries to present at DIPEX 2026.<br><br>
+    I interned at the <strong>Nagpur Cyber Crime Police Station</strong> assisting real cyber investigations, and at <strong>Revat Network</strong> as a Cloud Computing Intern working with AWS infrastructure. I practise on TryHackMe daily (Apprentice rank) and work through HackTheBox machines regularly.</p>
+    <p class="about-bio m-only">I'm a final-year B.E. Industrial IoT student at Priyadarshini College of Engineering, Nagpur, with a strong track record in leadership, operations and marketing strategy.<br><br>
+    Over 3 years I've held 4 significant leadership roles — <strong>Head of PR at SymbIIoT</strong>, Head of Department at the <strong>National Environment Youth Parliament</strong> (250+ national finalists, 2024 & 2026), and Steering Committee member at <strong>DIPEX</strong> where I was the first to achieve full city-wide college outreach across Nagpur with 2,000+ entries.<br><br>
+    Awarded <strong>Best Opposition Leader</strong> at college parliament. I bring data-driven thinking to every initiative — from Power BI marketing dashboards to neuromarketing A/B test case studies.</p>
+  </div>
+  <div>
+    <div class="about-card">
+      <div class="about-card-title c-only">System Info</div>
+      <div class="about-card-title m-only">Quick Info</div>
+      <div class="hi">📍 Nagpur, Maharashtra, India</div>
+      <div class="hi">🎓 B.E. Industrial IoT — 2026</div>
+      <div class="hi c-only flex">🏴‍☠️ TryHackMe Apprentice [0x2]</div>
+      <div class="hi c-only flex">💻 HackTheBox: @maheshshinde</div>
+      <div class="hi m-only flex">🏆 Best Opposition Leader — College Parliament</div>
+      <div class="hi m-only flex">🌍 NEYA Parliament 2024 & 2026</div>
+      <div class="hi">📧 maheshdileepshinde@gmail.com</div>
+      <div class="hi">🔗 linkedin.com/in/shindemahessh</div>
+      <div class="hi">⚡ Open to internships & full-time</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- SKILLS -->
+<section id="skills" class="fi">
+<p class="s-label">Skills</p>
+<h2 class="s-title">Technical expertise</h2>
+
+<div class="skill-groups c-only">
+  <div><div class="sg-label">Offensive Security</div><div class="chips"><span class="chip">Kali Linux</span><span class="chip">Metasploit</span><span class="chip">Burp Suite</span><span class="chip">Nmap</span><span class="chip">Nessus</span><span class="chip">OSINT</span><span class="chip">Parrot OS</span></div></div>
+  <div><div class="sg-label">Defensive & SIEM</div><div class="chips"><span class="chip">Snort IDS</span><span class="chip">Wireshark</span><span class="chip">Splunk</span><span class="chip">ELK Stack</span><span class="chip">VAPT</span><span class="chip">Incident Response</span><span class="chip">Threat Intelligence</span></div></div>
+  <div><div class="sg-label">Cloud — AWS</div><div class="chips"><span class="chip">EC2</span><span class="chip">S3</span><span class="chip">IAM</span><span class="chip">RDS</span><span class="chip">VPC</span><span class="chip">Security Groups</span><span class="chip">MFA</span><span class="chip">AWS CLI</span></div></div>
+  <div><div class="sg-label">Programming</div><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">C/C++</span><span class="chip">PHP</span><span class="chip">Bash</span><span class="chip">MySQL</span><span class="chip">Git</span><span class="chip">Linux</span></div></div>
+  <div><div class="sg-label">Security Concepts & Protocols</div><div class="chips"><span class="chip">Zero-Trust</span><span class="chip">RBAC</span><span class="chip">AES / RSA</span><span class="chip">SHA-256</span><span class="chip">Bcrypt</span><span class="chip">TCP/IP</span><span class="chip">DNS</span><span class="chip">VPN</span><span class="chip">Firewall</span></div></div>
+</div>
+
+<div class="skill-groups m-only">
+  <div><div class="sg-label">Leadership & Operations</div><div class="chips"><span class="chip">Team Management</span><span class="chip">Cross-functional Coordination</span><span class="chip">Resource Allocation</span><span class="chip">Risk Mitigation</span><span class="chip">Governance</span><span class="chip">Project Management</span></div></div>
+  <div><div class="sg-label">Marketing & Communications</div><div class="chips"><span class="chip">Campaign Strategy</span><span class="chip">Brand Building</span><span class="chip">Stakeholder Engagement</span><span class="chip">PR Strategy</span><span class="chip">Content Creation</span><span class="chip">Sponsorship</span></div></div>
+  <div><div class="sg-label">Marketing Analytics</div><div class="chips"><span class="chip">Power BI</span><span class="chip">Google Analytics GA4</span><span class="chip">Meta Ads Manager</span><span class="chip">Tableau</span><span class="chip">Looker Studio</span><span class="chip">A/B Testing</span><span class="chip">Neuromarketing</span></div></div>
+  <div><div class="sg-label">Tools & Platforms</div><div class="chips"><span class="chip">Notion</span><span class="chip">HubSpot</span><span class="chip">Mailchimp</span><span class="chip">Canva</span><span class="chip">Figma</span><span class="chip">Google Ads</span><span class="chip">LinkedIn Ads</span></div></div>
+  <div><div class="sg-label">Soft Skills</div><div class="chips"><span class="chip">Public Speaking</span><span class="chip">Negotiation</span><span class="chip">Pitching</span><span class="chip">Event Hosting</span><span class="chip">Storytelling</span></div></div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- PROJECTS -->
+<section id="projects" class="fi">
+<p class="s-label">Projects</p>
+<h2 class="s-title">What I've built</h2>
+
+<!-- CYBER PROJECTS -->
+<div class="c-only">
+  <div class="card featured" style="margin-bottom:18px">
+    <div class="card-badge">⭐ Featured Project</div>
+    <div class="card-title" style="font-size:22px">Project Blackwall</div>
+    <div class="card-sub">Unified IDS / IPS / SIEM for Industrial IoT</div>
+    <p class="card-desc">A 5-tier cyber-physical security platform integrating Arduino sensors with a centralised SIEM dashboard for real-time IIoT threat monitoring. Features Python middleware (Vajra Bridge) for near-zero-latency transmission, Zero-Trust IAM with Bcrypt RBAC, SHA-256 encryption, immutable forensic audit ledger, hot-swappable threat rule engine, and automated node isolation on breach detection.</p>
+    <div class="tags" style="margin-bottom:1rem"><span class="tag">Python</span><span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Arduino</span><span class="tag">JavaScript</span><span class="tag">Zero-Trust IAM</span><span class="tag">SIEM</span></div>
+    <div class="card-note">🏆 Selected among 400 projects from 2,000+ entries · Presented at DIPEX 2026</div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">Cybersecurity Home Lab</div>
+      <div class="card-sub">Parrot OS · Snort · Kali · Wireshark</div>
+      <p class="card-desc">Built a self-contained pen-testing and network defence lab on Parrot OS in VirtualBox. Deployed Snort IDS with custom intrusion rules, practised Nmap scanning, traffic analysis, and Burp Suite web app testing.</p>
+      <div class="tags"><span class="tag">Parrot OS</span><span class="tag">Snort IDS</span><span class="tag">Wireshark</span><span class="tag">Burp Suite</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">PhantomX — Android Security</div>
+      <div class="card-sub">Java · Android Studio · AES</div>
+      <p class="card-desc">Privacy-focused Android app with GPS spoofing, IP masking, phishing URL detection, app permission auditing, and AES-encrypted file vault with SHA-256 access controls.</p>
+      <div class="tags"><span class="tag">Java</span><span class="tag">Android</span><span class="tag">AES Encryption</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Suchi — Smart Accounting</div>
+      <div class="card-sub">Java · MySQL · Android</div>
+      <p class="card-desc">Full-stack GST-compliant accounting system with automated journal entries, ledger management, and real-time inventory tracking built for Indian SMEs.</p>
+      <div class="tags"><span class="tag">Java</span><span class="tag">MySQL</span><span class="tag">Android</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- MANAGEMENT CASE STUDIES -->
+<div class="m-only">
+  <div class="card featured" style="margin-bottom:18px">
+    <div class="card-badge">📊 Featured Case Study</div>
+    <div class="card-title" style="font-size:20px">ASHWAMEDH Marketing Dashboard</div>
+    <div class="card-sub">Data-Driven Marketing Analytics · Power BI</div>
+    <p class="card-desc">Built a real-time Power BI dashboard tracking marketing performance for ASHWAMEDH — the college's flagship annual fest. Visualised campaign reach, engagement rates, and ROI across all marketing channels, providing actionable insights for the event team.</p>
+    <div class="tags" style="margin-bottom:0"><span class="tag">Power BI</span><span class="tag">Data Visualisation</span><span class="tag">Marketing Analytics</span><span class="tag">Campaign ROI</span></div>
+  </div>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-title">Zomato vs Swiggy — AI Analysis</div>
+      <div class="card-sub">Competitive Marketing Intelligence</div>
+      <p class="card-desc">AI-powered comparative analysis of marketing strategies, campaign effectiveness, consumer sentiment, and brand positioning of India's top food delivery platforms.</p>
+      <div class="tags"><span class="tag">AI Tools</span><span class="tag">Sentiment Analysis</span><span class="tag">Brand Strategy</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Tesla — Consumer Sentiment</div>
+      <div class="card-sub">Social Media Campaign Analysis</div>
+      <p class="card-desc">Analysed Tesla's global social media campaigns to extract consumer sentiment patterns, engagement metrics, and brand perception insights across platforms.</p>
+      <div class="tags"><span class="tag">Sentiment Analysis</span><span class="tag">Social Media</span><span class="tag">Analytics</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">Neuromarketing A/B Tests</div>
+      <div class="card-sub">Digital Ad Design Psychology</div>
+      <p class="card-desc">Applied neuromarketing principles to design and evaluate A/B tested digital advertisements, measuring emotional triggers and engagement impact vs control variants.</p>
+      <div class="tags"><span class="tag">Neuromarketing</span><span class="tag">A/B Testing</span><span class="tag">Consumer Psychology</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="fi">
+<p class="s-label">Experience</p>
+<h2 class="s-title">Where I've worked</h2>
+
+<div class="c-only">
+  <div class="timeline">
+    <div class="tl">
+      <div class="tl-dot"></div>
+      <div class="tl-title">Cybersecurity Intern · Cyber Crime Police Station, Nagpur</div>
+      <div class="tl-meta">Oct – Dec 2025 · Nagpur Police Department · On-site · 3 Months</div>
+      <p class="tl-desc">Assisted the Cyber Crime Investigation team analysing digital evidence, phishing cases, and online fraud incidents using OSINT frameworks. Gained hands-on exposure to real-world cyber incident response workflows and law enforcement cybersecurity procedures.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-dot"></div>
+      <div class="tl-title">Cloud Computing Intern · Revat Network</div>
+      <div class="tl-meta">Mar – Apr 2025 · Remote · 2 Months</div>
+      <p class="tl-desc">Configured AWS services (EC2, S3, IAM, RDS, VPC) and implemented cloud security best practices including least-privilege IAM policies, security groups, and Multi-Factor Authentication.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-dot"></div>
+      <div class="tl-title">Head of Department · DIPEX Steering Committee</div>
+      <div class="tl-meta">2023 – 2026 · Section Incharge → Steering Committee Member</div>
+      <p class="tl-desc">Selected among 400 projects from 2,000+ entries to present Project Blackwall at DIPEX 2026. Led certificate registration, trophy distribution, and city-wide outreach — first to cover all colleges across Nagpur for DIPEX.</p>
+    </div>
+  </div>
+</div>
+
+<div class="m-only">
+  <div class="timeline">
+    <div class="tl">
+      <div class="tl-dot"></div>
+      <div class="tl-title">Head of Public Relations · SymbIIoT</div>
+      <div class="tl-meta">Aug 2024 – Present · Promoted through multiple technical leadership roles</div>
+      <p class="tl-desc">Led all strategic communications, brand positioning, and stakeholder engagement. Designed and launched the community's first departmental identity flag — the only department out of 15+ to establish a distinct visual brand. Coordinated event promotion campaigns boosting participation across college.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-dot"></div>
+      <div class="tl-title">Head of Department · National Environment Youth Parliament</div>
+      <div class="tl-meta">2024 & 2026 · 250+ national finalist participants</div>
+      <p class="tl-desc">Designed and executed national outreach campaigns driving 250+ finalists from colleges across India. Managed multi-channel marketing via social media, posters, and interactive campaigns, positioning the event as a symbol of sustainability and innovation.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-dot"></div>
+      <div class="tl-title">Head of Department · DIPEX Steering Committee</div>
+      <div class="tl-meta">2023 – 2026 · 2,000+ entries · 400 selected projects</div>
+      <p class="tl-desc">Managed end-to-end operations for DIPEX. First to achieve full city-wide college coverage across Nagpur. Led multi-team systems covering certificate registration, trophy distribution, and student data collection with dedicated heads per function across 3 consecutive years.</p>
+    </div>
+    <div class="tl">
+      <div class="tl-dot"></div>
+      <div class="tl-title">Student Leader · ABVP</div>
+      <div class="tl-meta">2023 – Present · Akhil Bharatiya Vidyarthi Parishad</div>
+      <p class="tl-desc">Actively engaged in student welfare initiatives, social issue resolution, and student development programmes. Represented student interests in institutional discussions across campus.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- CTF / AWARDS -->
+<section class="fi">
+
+<div class="c-only">
+  <p class="s-label">Hacking Practice</p>
+  <h2 class="s-title">CTF & Security Platforms</h2>
+  <div class="ctf-grid">
+    <div class="ctf-card">
+      <div class="ctf-platform">TryHackMe</div>
+      <div class="ctf-rank">APPRENTICE</div>
+      <div class="ctf-detail">Rank [0x2] · Profile: opcable 🇮🇳</div>
+      <a href="https://tryhackme.com/p/opcable" target="_blank" class="ctf-link">View Profile →</a>
+    </div>
+    <div class="ctf-card">
+      <div class="ctf-platform">HackTheBox</div>
+      <div class="ctf-rank">ACTIVE</div>
+      <div class="ctf-detail">Profile: @maheshshinde</div>
+      <a href="#" class="ctf-link">@maheshshinde</a>
+    </div>
+    <div class="ctf-card">
+      <div class="ctf-platform">CTF Competitions</div>
+      <div class="ctf-rank">ACTIVE</div>
+      <div class="ctf-detail">Web · Crypto · Forensics</div>
+      <span style="font-size:12px;color:var(--text2)">Multiple events competed</span>
+    </div>
+  </div>
+</div>
+
+<div class="m-only">
+  <p class="s-label">Recognition</p>
+  <h2 class="s-title">Achievements & Awards</h2>
+  <div class="card-grid">
+    <div class="award-card">
+      <div class="award-ico">🏆</div>
+      <div class="award-title">Best Opposition Leader</div>
+      <p class="award-desc">Awarded at college-level Parliament — recognised for strategic argumentation, critical thinking, and institutional leadership.</p>
+    </div>
+    <div class="award-card">
+      <div class="award-ico">🎯</div>
+      <div class="award-title">DIPEX City-Wide First</div>
+      <p class="award-desc">First to achieve full city-wide college coverage across Nagpur for DIPEX — managing 2,000+ entries and 400 selected projects.</p>
+    </div>
+    <div class="award-card">
+      <div class="award-ico">🌍</div>
+      <div class="award-title">National Event Leadership</div>
+      <p class="award-desc">Led NEYA Parliament reaching 250+ national finalists across 2024 & 2026 editions from colleges across India.</p>
+    </div>
+    <div class="award-card">
+      <div class="award-ico">🎨</div>
+      <div class="award-title">Brand Identity Creator</div>
+      <p class="award-desc">Designed SymbIIoT's first departmental flag — the only community out of 15+ departments to build a distinct visual identity.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certs" class="fi">
+<p class="s-label">Certifications</p>
+<h2 class="s-title">Credentials</h2>
+<div class="cert-grid">
+  <div class="cert"><div class="cert-ico">🛡️</div><div><div class="cert-name">Tata Cybersecurity Analyst</div><div class="cert-iss">Forage — Aug 2025</div><span class="pill pill-done">Completed</span></div></div>
+  <div class="cert"><div class="cert-ico">🔍</div><div><div class="cert-name">Deloitte Cyber Job Simulation</div><div class="cert-iss">Forage — Aug 2025</div><span class="pill pill-done">Completed</span></div></div>
+  <div class="cert"><div class="cert-ico">📢</div><div><div class="cert-name">Marketing & Communication</div><div class="cert-iss">NSW Government</div><span class="pill pill-done">Completed</span></div></div>
+  <div class="cert"><div class="cert-ico">💡</div><div><div class="cert-name">Strategic & Experience Design</div><div class="cert-iss">BCG X</div><span class="pill pill-done">Completed</span></div></div>
+  <div class="cert"><div class="cert-ico">☕</div><div><div class="cert-name">Advanced Java</div><div class="cert-iss">GIS Academy</div><span class="pill pill-done">Completed</span></div></div>
+  <div class="cert"><div class="cert-ico">⚡</div><div><div class="cert-name">CEH — Certified Ethical Hacker</div><div class="cert-iss">SkillEcteh</div><span class="pill pill-wip">Pursuing</span></div></div>
+  <div class="cert"><div class="cert-ico">☁️</div><div><div class="cert-name">OCI Generative AI Professional</div><div class="cert-iss">Oracle</div><span class="pill pill-wip">Pursuing</span></div></div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- EDUCATION -->
+<section class="fi">
+<p class="s-label">Education</p>
+<h2 class="s-title">Academic background</h2>
+<div class="timeline">
+  <div class="tl">
+    <div class="tl-dot"></div>
+    <div class="tl-title">B.E. Industrial IoT · Priyadarshini College of Engineering, Nagpur (RTMNU)</div>
+    <div class="tl-meta">2023 – 2026</div>
+    <p class="tl-desc">Specialisation in Industrial Internet of Things, cybersecurity, and embedded systems architecture.</p>
+  </div>
+  <div class="tl">
+    <div class="tl-dot"></div>
+    <div class="tl-title">Diploma — Computer Engineering · CSMSS College of Engineering (MSBTE)</div>
+    <div class="tl-meta">2020 – 2023</div>
+    <p class="tl-desc">Computer Engineering with focus on programming, networking, and system design.</p>
+  </div>
+</div>
+</section>
+
+<div class="div"></div>
+
+<!-- RESUME -->
+<section id="resume" class="fi">
+<div class="resume-block">
+  <div class="resume-title">Download My Resume</div>
+  <p class="resume-sub">Two specialised versions — pick what fits the role you're hiring for</p>
+  <div class="resume-btns">
+    <a href="Mahesh_Shinde_Cybersecurity_Resume.docx" download class="btn btn-p">🔒 Cybersecurity Resume</a>
+    <a href="Mahesh_Shinde_Management_Resume.docx" download class="btn btn-s">📊 Management Resume</a>
+  </div>
+</div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="contact">
+<div class="socials">
+  <a href="mailto:maheshdileepshinde@gmail.com">Email</a>
+  <a href="https://linkedin.com/in/shindemahessh" target="_blank">LinkedIn</a>
+  <a href="https://github.com/MrShindeMahesh" target="_blank">GitHub</a>
+  <a href="https://tryhackme.com/p/opcable" target="_blank">TryHackMe</a>
+</div>
+<p class="footer-copy">Mahesh Shinde · Nagpur, India · maheshdileepshinde@gmail.com</p>
+<p class="footer-copy" style="margin-top:4px">Built with HTML · Hosted free on GitHub Pages</p>
+</footer>
+
+<script>
+// MODE
+function setMode(m){
+  document.documentElement.setAttribute('data-mode',m);
+  document.getElementById('bc').classList.toggle('active',m==='cyber');
+  document.getElementById('bm').classList.toggle('active',m==='management');
+  clearTimeout(window._tt);
+  roleIdx=0;charIdx=0;deleting=false;
+  typeNext(m);
+}
+
+// TYPING
+const ROLES={
+  cyber:['Cybersecurity Engineer','IDS / IPS / SIEM Builder','Cloud Security Analyst','Ethical Hacker (Learning)','IoT Security Researcher'],
+  management:['Business Leader','Operations Manager','Marketing Strategist','Campaign Director','PR & Brand Builder']
+};
+let roleIdx=0,charIdx=0,deleting=false;
+
+function typeNext(mode){
+  const roles=ROLES[mode||document.documentElement.getAttribute('data-mode')];
+  const el=document.getElementById('typed');
+  if(!el)return;
+  const cur=roles[roleIdx%roles.length];
+  if(deleting){el.textContent=cur.slice(0,--charIdx);}
+  else{el.textContent=cur.slice(0,++charIdx);}
+  let spd=deleting?35:75;
+  if(!deleting&&charIdx===cur.length){spd=2000;deleting=true;}
+  if(deleting&&charIdx===0){deleting=false;roleIdx++;spd=300;}
+  window._tt=setTimeout(()=>typeNext(),spd);
+}
+
+// SCROLL FADE
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')})},{threshold:.08});
+document.querySelectorAll('.fi').forEach(el=>obs.observe(el));
+
+// INIT
+typeNext('cyber');
+</script>
+</body>
+</html>
